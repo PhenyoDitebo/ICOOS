@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to Computer Organization and Operating Systems</title>
+<meta name="claude:search" content="A study hub for a university computer organization and operating systems course, laid out like a typeset textbook. Browse a table of contents, filter by pre- or post-midterm, bookmark sections, and open curated lecture videos, slide-deck maps, and helper links for C, memory, I/O, scheduling, synchronization, and file systems. Black-and-white serif monograph style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mut:#555;--rule:#ccc;--bg:#fff;--gut:#f7f7f7;--bar:#efefef;--ser:"Latin Modern Roman","Computer Modern","Palatino Linotype",Palatino,"EB Garamond",Georgia,serif;--mono:"Latin Modern Mono","JetBrains Mono","Courier New",monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8e8e8;--mut:#a0a0a0;--rule:#3a3a3a;--bg:#141414;--gut:#1b1b1b;--bar:#222}}
+:root[data-theme="dark"]{--ink:#e8e8e8;--mut:#a0a0a0;--rule:#3a3a3a;--bg:#141414;--gut:#1b1b1b;--bar:#222}
+*{box-sizing:border-box;border-radius:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--ser);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px solid var(--ink);padding:2px 8px}
+button:hover{background:var(--bar)}
+button.on,button.on:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:var(--ink)}
+.m{font-family:var(--mono);font-size:12px}
+.mut{color:var(--mut)}
+.bar{background:var(--bar);border-bottom:1px solid var(--mut);padding:6px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-shrink:0}
+.bar>div{display:flex;gap:10px;align-items:center;min-width:0}
+.bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{flex:1;display:flex;min-height:0;position:relative}
+#toc{width:320px;background:var(--gut);border-right:1px solid var(--rule);display:flex;flex-direction:column;flex-shrink:0}
+#toc .h{padding:8px 12px;background:var(--bar);border-bottom:1px solid var(--rule);text-transform:uppercase;letter-spacing:.05em}
+#toc input{margin:8px;padding:4px 8px;font:12px var(--mono);border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
+#tree{flex:1;overflow-y:auto;padding:4px 8px 12px;font-size:13.5px;line-height:1.3}
+#tree .p{font-weight:700;margin:10px 0 2px;padding:2px 6px}
+#tree button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;padding:4px 8px;background:none}
+#tree button:hover{background:var(--bar)}
+#tree button.on{background:var(--ink);color:var(--bg);font-weight:600}
+#tree button span:last-child{font:11px var(--mono);flex-shrink:0}
+#vp{flex:1;overflow-y:auto;padding:28px 56px}
+article{max-width:70ch;margin:0 auto 48px}
+.rh{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:20px;text-transform:uppercase}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.sc button{padding:4px 10px}
+.ms{margin-bottom:48px;padding-top:32px;border-top:1px solid var(--rule)}
+.ms:first-of-type{border-top:0;padding-top:0}
+.ms[hidden]{display:none}
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}
+h1,h2{font-size:32px;line-height:1.15;letter-spacing:-.01em;margin:6px 0}
+h3{font-size:20px;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:28px 0 12px}
+.sub{font-style:italic;font-size:18px;color:var(--mut);margin:0}
+.dr{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:16px 0 24px}
+p,li{font-size:17px;line-height:1.66}
+.t p{text-align:justify;margin:0 0 14px}
+.fb{border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);border-left:1px solid var(--ink);border-right:1px solid var(--ink);padding:14px 18px;margin:24px 0}
+.fb>.m:first-child{font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.fb p{font-size:16.5px;line-height:1.58;margin:0}
+pre{border:1px solid var(--ink);background:var(--gut);padding:10px 14px;font:13.5px/1.5 var(--mono);white-space:pre-wrap;margin:8px 0}
+.cd{border:1px solid var(--ink);padding:14px;margin:0 0 14px;background:var(--bg)}
+.cd.s{background:var(--gut)}
+.cd .m:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:4px}
+.cd .ti{font-weight:700;font-size:17.5px;margin-bottom:4px}
+.cd p{font-size:15.5px;line-height:1.4;margin:0 0 8px}
+.cd .ft{border-top:1px solid var(--rule);padding-top:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.cd .ft span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+.gp{border:1px solid var(--ink);background:var(--gut);padding:14px;margin-bottom:14px}
+.gp .cd{border-color:var(--rule)}
+details>summary{cursor:pointer;font:12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:12px}
+ul{margin:8px 0;padding-left:22px}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+footer button{border:0;background:none}
+footer button:hover{text-decoration:underline;background:none}
+footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
+#bm{position:fixed;top:44px;right:16px;z-index:40;width:92vw;max-width:440px;max-height:78vh;background:var(--bg);border:2px solid var(--ink);display:flex;flex-direction:column}
+#bm[hidden]{display:none}
+#bm .h{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;background:var(--bar);border-bottom:1px solid var(--ink)}
+#bl{overflow-y:auto}
+#bl>div{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule)}
+#bl .j{border:0;background:none;text-align:left;flex:1}
+#bl .j b{font-size:15px}
+#ob{display:none}
+@media(max-width:1023px){
+#ob{display:inline-block}
+#toc{position:fixed;inset:0 auto 0 0;z-index:30;width:320px;max-width:88vw;transform:translateX(-100%);transition:transform .15s}
+#toc.open{transform:none}
+#vp{padding:20px}
+#hide{display:none}
+}
+.tp{min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center;text-align:center;margin-bottom:48px}
+.tp[hidden]{display:none}
+.tp .dr{margin:0}
+.tt{font-size:clamp(34px,6vw,60px);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:32px 0}
+@media print{.bar,#toc,.sc,.bk,footer{display:none}body{overflow:visible}#vp{overflow:visible}}
+</style>
+</head>
+<body>
+<header class="bar m">
+<div><button id="ob" type="button">Outline</button><b>CO_RTOS_OS_MONOGRAPH</b><span class="mut" id="pg">Page i of 14</span></div>
+<div><button id="bmb" type="button" aria-expanded="false" aria-controls="bm">Bookmarks <span id="bc">0</span></button><button id="hide" type="button">Hide Outline</button></div>
+</header>
+<div id="bm" role="dialog" aria-label="Bookmarks" hidden tabindex="-1">
+<div class="h m"><b>Bookmarks</b><span><button id="bcur" type="button">+ Bookmark Current</button> <button id="bx" type="button" aria-label="Close bookmarks">&times;</button></span></div>
+<div class="m mut" style="padding:8px 14px;border-bottom:1px solid var(--rule)">Saved in this browser. <button id="brs" type="button" style="border:0;background:none;text-decoration:underline">Reset defaults</button></div>
+<div id="bl"></div>
+</div>
+<div class="wrap">
+<aside id="toc" aria-label="Table of contents">
+<div class="h m">Table of Contents</div>
+<input id="flt" type="text" placeholder="Filter front matter, prereqs, chapters…" aria-label="Filter contents">
+<nav id="tree"></nav>
+</aside>
+<main id="vp"><article>
+<div id="tp" class="tp"><div class="dr"></div><div class="tt">Introduction to Computer Organization and Operating Systems</div><div class="dr"></div></div>
+<div class="rh m"><span class="mut" id="rl">Front matter (i) — Before you begin</span><b>CO &amp; OS Monograph</b></div>
+<div class="sc m" id="scope">
+<button class="on" data-s="all" type="button">All</button><button data-s="front" type="button">Front Matter &amp; Prereqs</button><button data-s="part1" type="button">Part I Pre-Midterm</button><button data-s="part2" type="button">Part II Post-Midterm</button>
+</div>
+
+<section class="ms" id="s-fm-i" data-id="fm-i" data-g="front">
+<div class="hd"><span class="m mut">Front Matter — Page i</span><button class="bk m" data-b="fm-i" type="button">[Bookmark]</button></div>
+<h1>Introduction to Computer Organization and Operating Systems</h1>
+<p class="sub">An OSTEP-Style Curated Monograph &amp; Study Index</p><div class="dr"></div>
+<div class="t">
+<p>Hello. If you’re looking at this you’re probably like me. Can’t stand disjointed notes, especially with distractions, and need proper, formatted checkpoints.</p>
+<p>Before we begin, understand that this wrapper is meant to be an aid alongside the notes given publicly on GitHub. But they (in my opinion) aren’t very helpful in the sense they are so distracting.</p>
+<p>If it were up to me, I’d share my distilled notes with you in this wrapper as well, but out of fear of violating policy 71 of UWaterloo, I cannot.</p>
+<p>But that doesn’t mean I can’t give you my distillation prompt. Use the following prompt with Gemini (I’m not sure if it’ll yield the same results with other AIs) to cut out the fluff and group everything together in easy to read format:</p>
+</div>
+<div class="fb">
+<div class="m" style="display:flex;justify-content:space-between;gap:8px"><span>Local distillation prompt</span><button id="cp" class="on" type="button">Copy Distillation Prompt</button></div>
+<pre id="dp">Condense the attached lecture slides into study notes in PDF form. Rules:
+1. Use ONLY content from the slides. No outside knowledge, citations, or added values.
+2. Completeness comes first. Do not drop any definition, list item, table row, code line, or stated fact, even if that makes the notes longer.
+3. Cut only: meme and image-only slides, transition or “next topic” slides, and repeated wording. Don’t list what you cut.
+4. Group by topic. Keep numbered lists, definitions, tables, and code exactly as the slides give them, in the same order and wording.
+5. Rewrite only the plain explanatory sentences into shorter bullets, without changing their meaning.
+6. Put the slide number in brackets after each point.
+7. End with “Not on the slides”, listing anything you added, or “none”.</pre>
+<div class="m mut" id="cs" aria-live="polite" style="min-height:16px;margin-bottom:8px"></div>
+<p><b>Do not distribute your distilled notes. Keep them strictly confidential and local to your own personal devices.</b></p>
+</div>
+<div class="t"><p>This, alongside the rest of the document should prove useful to you and your study endeavors.</p><p><i>P.</i></p></div>
+<div class="fb"><div class="m">Labs</div><p>The labs (Labs 1–5) are not covered in this monograph. They will be covered in class.</p></div>
+<div class="fb"><div class="m">Disclaimer — Lecture videos &amp; Policy 71</div>
+<p>These lecture videos are somewhat similar to the notes discussed in class as of Fall 2026. There are some minor changes although due to policy 71, they cannot be disclosed here. Ask for them properly from Instructor Mike @ECE department. Although you may or may not find these changes insignificant.</p></div>
+</section>
+
+<section class="ms" id="s-prereq" data-id="prereq" data-g="front">
+<div class="hd"><span class="m mut">Front Matter — Page ii</span><button class="bk m" data-b="prereq" type="button">[Bookmark]</button></div>
+<h2>Prerequisites</h2>
+<p class="sub">What to know before starting the chapters.</p><div class="dr"></div>
+<div class="t"><p>These prerequisites are by no means exhaustive, but they should help even still.</p></div>
+<div class="fb"><div class="m">Compiler’s note</div>
+<p>“C is a subset of C++” is the most BS take ever made throughout my degree. Maybe not, but it’s definitely up there. Read up on C and learn it well to avoid headaches down the line.</p></div>
+<h3>ii.1 Prerequisite A: Foundations in C Programming</h3>
+<div class="t"><p>Working cleanly with low-level C is essential before diving into embedded systems, hardware interfaces, or operating system internals. Reviewing core C mechanics upfront avoids preventable confusion once the numbered chapters begin.</p></div>
+<div class="cd"><div class="m"><b>D. W. Harder, University of Waterloo</b><span class="mut">C Foundations</span></div><div class="ti">Introduction to Computer Structures and Real-Time Systems — Introduction to C</div><p>Syntax, built-in types, formatted I/O, <code>NULL</code> vs. <code>0</code> vs. <code>nullptr</code>, C strings, <code>struct</code>, <code>typedef</code>, <code>#define</code>, singly linked lists, pointer/type declarations, <code>const</code>, C vs. C++, and storage duration.</p><div class="ft m"><span class="mut">ece.uwaterloo.ca/~dwharder/icsrts/C/</span><a href="https://ece.uwaterloo.ca/~dwharder/icsrts/C/" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<div class="cd"><div class="m"><b>Bro Code on YouTube</b><span class="mut">Video walkthrough</span></div><div class="ti">C Programming Full Course for free</div><p>Reinforces types, control flow, pointers, strings, structs, memory allocation, and I/O alongside Harder’s reference.</p><div class="ft m"><span class="mut">youtube.com/watch?v=xND0t1pr3KY</span><a href="https://www.youtube.com/watch?v=xND0t1pr3KY" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<div class="gp"><div class="m"><b>What to focus on (A)</b></div><ul><li>Built-in types, formatted I/O, <code>NULL</code> vs. <code>0</code> vs. <code>nullptr</code>, and C strings.</li><li><code>struct</code>, <code>typedef</code>, <code>#define</code> macros, and linked lists.</li><li>Decoding declarations like <code>int const *r</code> vs. <code>int *const r</code>, and global, local, and <code>static</code> variable behavior.</li></ul></div>
+<h3>ii.2 Prerequisite B: Practical ARM Assembly</h3>
+<div class="t"><p>Seeing how low-level code maps onto registers, loads and stores, branches, function calls, and system calls builds strong intuition for computer organization, I/O, and OS mechanics.</p></div>
+<div class="cd"><div class="m"><b>LaurieWired on YouTube</b><span class="mut">ARM Assembly</span></div><div class="ti">Practical ARM Assembly Tutorial Series</div><p>Registers, load/store behavior, branching, function calls, system call conventions (<code>svc</code>), and reading assembly beside <code>objdump</code> / <code>gdb</code> output.</p><div class="ft m"><span class="mut">youtube.com/playlist?list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg</span><a href="https://www.youtube.com/playlist?list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<div class="cd"><div class="m"><b>CPUlator</b><span class="mut">Online simulator</span></div><div class="ti">CPUlator ARMv7 System Simulator</div><p>Write and step through ARM assembly in the browser while watching registers and memory.</p><div class="ft m"><span class="mut">cpulator.01xz.net/?sys=arm</span><a href="https://cpulator.01xz.net/?sys=arm" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<div class="gp"><div class="m"><b>What to focus on (B)</b></div><ul><li>Registers and data movement between registers and memory.</li><li>Branching, function calls, and system call conventions.</li><li>Reading assembly alongside disassembly and debugger output.</li></ul></div>
+</section>
+
+<section class="ms" id="s-resources" data-id="resources" data-g="front">
+<div class="hd"><span class="m mut">Front Matter — Page iii</span><button class="bk m" data-b="resources" type="button">[Bookmark]</button></div>
+<h2>Notable YouTubers &amp; Learning Apps</h2>
+<p class="sub">Creators and tools worth keeping open while you study.</p><div class="dr"></div>
+<h3>iii.1 Notable YouTubers</h3>
+<div class="cd"><div class="m"><b>Bro Code</b><span class="mut">YouTube · C</span></div><div class="ti">C Programming Full Course for free</div><p>Full-length walkthrough of core C concepts. Pairs with Prerequisite A.</p><div class="ft m"><span class="mut">youtube.com/watch?v=xND0t1pr3KY</span><a href="https://www.youtube.com/watch?v=xND0t1pr3KY" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<div class="cd"><div class="m"><b>LaurieWired</b><span class="mut">YouTube · ARM assembly</span></div><div class="ti">Practical ARM Assembly Tutorial Series</div><p>Practical ARM assembly playlist. Pairs with Prerequisite B.</p><div class="ft m"><span class="mut">youtube.com/playlist?list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg</span><a href="https://www.youtube.com/playlist?list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<div class="cd"><div class="m"><b>Neso Academy</b><span class="mut">YouTube &amp; web · operating systems</span></div><div class="ti">Operating System | Neso Academy</div><p>Operating systems course page for extra explanations of the core OS topics.</p><div class="ft m"><span class="mut">nesoacademy.org/cs/03-operating-system</span><a href="https://www.nesoacademy.org/cs/03-operating-system" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+<h3>iii.2 Online Apps for Learning the Code</h3>
+<div class="cd"><div class="m"><b>CPUlator</b><span class="mut">Online simulator</span></div><div class="ti">CPUlator ARMv7 System Simulator</div><p>Write and step through ARM assembly in the browser while watching registers and memory.</p><div class="ft m"><span class="mut">cpulator.01xz.net/?sys=arm</span><a href="https://cpulator.01xz.net/?sys=arm" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
+</section>
+
+<div id="ch"></div>
+
+<footer>
+<div class="m"><b>COMPUTER ORGANIZATION &amp; OPERATING SYSTEMS</b><br><span class="mut">OSTEP-STYLE TYPESET STUDY HUB</span></div>
+<div class="m"><button id="pv" type="button">← Prev</button> <b id="fp">i</b> <button id="nx" type="button">Next →</button></div>
+</footer>
+</article></main>
+</div>
+
+<script>
+const L="PLRXcHfGhRmpE3YCv_Caib6mOswWSLoL_c",K="co_rtos_os_monograph_bookmarks_v1",D=["fm-i","prereq","ch4","ch6"];
+const yt=i=>"https://www.youtube.com/watch?v="+i,pl=(i,n)=>yt(i)+"&list="+L+"&index="+n;
+const run=(ids,s,nm,tp)=>ids.map((d,k)=>[nm+" page "+(k+1),pl(d,s+k),tp[k]]);
+const P1="Part I: Pre-Midterm",P2="Part II: Post-Midterm";
+const GH="https://github.com/jzarnett/mte241/blob/main/lectures/compiled/";
+const C=[
+{id:"ch1",g:"part1",pt:P1,pg:"1",pre:"1",t:"Chapter 1: Introduction to Embedded & Real-Time Systems",sub:"Reactive control loops, timing constraints, and real-time trade-offs.",p:"Embedded systems pair computing hardware with sensors, actuators, and physical processes under tight resource and timing constraints. Unlike general-purpose systems tuned primarily for average throughput, real-time systems focus on predictable response and meeting deadlines.",
+ lk:[["Course Intro",pl("vecEU30I6no",1),"Course structure, expectations, and an overview of embedded & real-time systems."],["Intro page 1",pl("EEBG2SqYk8k",2),"Foundations of embedded and real-time computing."],["Intro page 2",pl("81JqTBvvslI",3),"Continuation of real-time and embedded systems framing."]]},
+{id:"ch2",g:"part1",pt:P1,pg:"2",pre:"2",t:"Chapter 2: C Programming — Sized Types, structs, malloc, Strings, Preprocessor, Compilation, Memory Model",sub:"Fixed-width types, structs, dynamic allocation, strings, preprocessor/compilation stages, and memory layout.",p:"Chapter 2 examines how C programs are preprocessed, compiled, and laid out in memory—covering sized integer types, structs, dynamic allocation with malloc, string handling, and the runtime memory model.",
+ sl:[["L07-slides-Stack_Management (1)","Stack frames, call/return conventions, and local variable lifetimes."],["L08-slides-The_Heap_Dynamic_Memory_Allocation","Heap layout and malloc/free mechanics. Also relevant to Chapter 10."]],
+ lk:run(["7hfyy-KFexM","b0MPjfNyaic","RhB7-YMvR1g","nLgdxAsZGyk","P_U1gM6KmDE","nRnQ4a-QOk0","8gC1dk3IaGs","nVCSFEmmvT0","vxUmZJbOzKU","DfmtbiYade4","OQCP9iWwn1o","vzUkAEI9LdM","AdI16BVym-8","GwSFeHWweyc","Mg3df-WZ1As","LOJPCzU0feo"],16,"C Prog",["Setup, types, and low-level conventions.","Sized types and integer representation.","Fixed-width types and portability.","Structs, member layout, and alignment.","Working with structs and pointers.","Dynamic memory allocation with malloc.","Heap management and freeing memory.","C strings, null termination, and buffer safety.","String operations and common pitfalls.","Preprocessor directives and macros.","Header inclusion and conditional compilation.","The compilation pipeline: preprocess, compile, assemble, link.","Symbols, linkage, and build artifacts.","Memory segments: text, data, BSS, heap, and stack.","Pointers, lifetimes, and aliasing.","Wrap-up of C and memory model essentials."]),
+ ex:[["C Bitwise Operations Companion Helper",[["C bitwise operators",yt("BGeOwlIGRGI")]]]]},
+{id:"ch3",g:"part1",pt:P1,pg:"3",pre:"3",t:"Chapter 3: Computer Organization — Memory, Secondary Storage, Caching, Virtual Memory, MCU",sub:"Memory hierarchy, secondary storage, caching, virtual memory, and microcontroller organization.",p:"This chapter covers Comp Sys page 1 through Comp Sys page 12—spanning memory, secondary storage, caching, virtual memory, and MCU organization—alongside helper links for data representation, bitwise masking, caching, and virtual memory.",
+ sl:[["L22-slides-File_Allocation_Methods","File and block allocation on storage media. Also relevant to Chapter 8."]],
+ lk:run(["RCgJmNwrXZo","WonWVkDk9R4","Y0rKzMJ1SGI","J8VJR1SKWz0","zFU_reU42X8","B9B6q0wIVOk","71gM770eC24","R1A38UnixN4","FeunHaAyy38","1Yu-ATXgYcM","uQRn-RtY4Q0","5QRNLFfrhy0"],4,"Comp Sys",["Computer organization overview and abstraction layers.","Memory hierarchy and latency/capacity trade-offs.","Main memory organization and addressing.","Secondary storage characteristics and persistence.","Caching, locality, hits and misses.","Cache write policies, associativity, and performance.","Virtual memory, address translation, and isolation.","Page tables, the MMU, and paging mechanics.","Virtual vs. physical addresses and protection.","MCU architecture and on-chip peripherals.","MCU vs. processor/OS memory and execution models.","Chapter 3 summary before Jeff Zarnett’s GitHub notes."]),
+ ex:[["Data Representation & Bitwise Operations",[["Bits, Bytes and Hex",yt("PmG2qgQbvc8")],["Bitwise Operations & Bit Masking",yt("ffPOA7UUDAs")]]],["Memory Hierarchy, Caching & Virtual Memory",[["Cache Memory Explained",yt("Zr8WKIOIKsk")],["Page Tables and MMU: How Virtual Memory Actually Works (Animation)",yt("B6tJxvYBNrU")],["But, what is Virtual Memory?",yt("A9WLYbE0p-I")]]]],
+ tn:"As you can see, Professor Andrew Morton’s notes are pretty useful. Although, after chapter 3, the course moves to the notes hosted on GitHub by Jeff Zarnett."},
+{id:"ch4",g:"part1",pt:P1,pg:"4",pre:"4",t:"Chapter 4: Input/Output — MMIO, Polling, Interrupts",sub:"Memory-mapped I/O, polling, and hardware interrupts.",p:"Input/Output connects processors to peripherals via Memory-Mapped I/O (MMIO), polling loops, and hardware interrupts. Comparing polling against interrupts highlights trade-offs around CPU utilization, response latency, and handling asynchronous events.",
+ sl:[["L11-slides-Memory-Mapped_I_O","MMIO register addressing and I/O access semantics."],["L04-slides-Interrupts_System_Calls","Hardware interrupts, asynchronous events, and system call entry."],["L05-slides-Interrupt_Implementation (1)","Interrupt vectors, context saving, and handlers."]],
+ ex:[["I/O Addressing Helper",[["Memory Mapped IO vs Port Mapped IO (Animation)",yt("bY6NQb10AaI")]]]],slot:"Jeff Zarnett’s GitHub notes (MMIO, polling, interrupts)"},
+{id:"ch5",g:"part1",pt:P1,pg:"5",pre:"5",t:"Chapter 5: Scheduling — Timeline, Concurrent Execution, Fixed-Priority, EDF",sub:"Timelines, concurrent execution, fixed-priority scheduling, and Earliest Deadline First.",p:"Scheduling determines which concurrent task or thread runs next and how timing or deadline requirements are met across timeline schedules, fixed-priority policies, and Earliest Deadline First (EDF).",
+ sl:[["L12-slides-Processes_and_Threads (1)","Processes and threads as concurrent execution abstractions."],["L13-slides-Thread_Implementation","Thread control blocks, per-thread state, and context switching."],["L15-slides-Uniprocessor_Scheduling","Single-processor timelines, dispatch, and ready queues."],["L16-slides-Scheduling_Algorithms","Policy trade-offs: turnaround, response, fairness, overhead."],["L18-slides-Real-Time_Scheduling","Periodic/sporadic tasks, deadlines, and schedulability."],["L19-slides-Real-Time_Scheduling_Algorithms","Fixed-priority scheduling and EDF."]],
+ ex:[["Workload & Execution Bottlenecks Helper",[["CPU Bound vs. I/O Bound | Computer Basics",yt("XbBFKco43aw")]]],["Scheduling Algorithm Walkthroughs",[["Round Robin Algorithm Tutorial (CPU Scheduling)","https://youtu.be/aWlQYllBZDs"],["Scheduling Algorithms - First Come First Served (FCFS)",yt("7DoP1L9nAAs")],["Scheduling Algorithms - Shortest Job First (SJF)",yt("t0g9b3SJECg")]]],["Process Control Blocks",[["Operating Systems: Process Control Blocks (PCB) - DEV Community","https://dev.to/kathanvakharia/operating-systems-process-control-blocks-pcb-na9"],["Process Control Block",yt("4s2MKuVYKV8")]]]],slot:"scheduling notes and references"},
+{id:"ch6",g:"part2",pt:P2,pg:"6",pre:"6",t:"Chapter 6: Synchronization Primitives — Semaphore, Mutex, Barrier, Priority Inversion, Deadlock",sub:"Semaphores, mutexes, barriers, priority inversion, and deadlock.",p:"Synchronization primitives coordinate concurrent tasks or threads sharing state and resources—including semaphores, mutexes, and barriers—while addressing priority inversion and deadlock.",
+ sl:[["L25-slides-Concurrency_Synchronization_Atomicity","Race conditions, atomic operations, and critical sections."],["L26-slides-Semaphores","Semaphore semantics and wait/signal patterns."],["L30-slides-Deadlock","Resource contention cycles and necessary conditions."],["L31-slides-Deadlock_Avoidance","Safe vs. unsafe states and allocation checks."],["L32-slides-Deadlock_Detection_Recovery","Detecting deadlocked states and recovering."]],slot:"synchronization primitives notes"},
+{id:"ch7",g:"part2",pt:P2,pg:"7",pre:"7",t:"Chapter 7: Classic Synchronization Problems",sub:"Readers/Writers, Producer/Consumer, and Dining Philosophers.",p:"Classic synchronization problems—Readers/Writers, Producer/Consumer, and Dining Philosophers—show how invariants, coordination patterns, and hazards play out when the Chapter 6 primitives are put to work.",slot:"classic synchronization problems material"},
+{id:"ch8",g:"part2",pt:P2,pg:"8",pre:"8",t:"Chapter 8: File Systems",sub:"Namespaces, metadata, block layout, persistence, and crash consistency.",p:"File systems organize persistent data into files and directories, map metadata and blocks on storage, and preserve consistency across failures.",xr:["L22-slides-File_Allocation_Methods (mapped in Chapter 3)","ch3"],
+ ex:[["File Allocation, Free Space & Storage Layout Helpers",[["Allocation Methods | Contiguous | linked | indexed",yt("gK6L3v1b8AM")],["Free Space Management | operating systems | file system",yt("hDBFSQRHPAU")],["File Allocation Table","https://www.youtube.com/live/V2Gxqv3bJCk"],["Compaction in Operating System - GeeksforGeeks","https://www.geeksforgeeks.org/operating-systems/compaction-in-operating-system/"]]]],slot:"file systems notes"},
+{id:"ch9",g:"part2",pt:P2,pg:"9",pre:"9",t:"Chapter 9: Networking",sub:"Sockets, protocol layers, framing, reliability, and network I/O.",p:"Networking connects distributed nodes and processes over unreliable or bounded channels, bridging socket abstractions, protocol layers, packet framing, and I/O trade-offs.",slot:"networking notes"},
+{id:"ch10",g:"part2",pt:P2,pg:"10",pre:"10",t:"Chapter 10: Memory Allocation",sub:"Dynamic heap management, fragmentation, coalescing, and pools.",p:"Memory allocation tracks free and allocated regions over time while managing fragmentation, coalescing, overhead, and predictability.",xr:["L08-slides-The_Heap_Dynamic_Memory_Allocation (mapped in Chapter 2)","ch2"],slot:"memory allocation notes"},
+{id:"ch11",g:"part2",pt:P2,pg:"11",pre:"11",t:"Chapter 11: Fault Tolerance",sub:"Fault detection, watchdogs, redundancy, and recovery.",p:"Fault tolerance covers detecting failures and recovering from them using mechanisms such as watchdogs and redundancy.",slot:"fault tolerance material"},
+
+];
+const S=[{id:"fm-i",g:"front",pt:"Front Matter (i–iii)",pg:"i",t:"i. Before You Begin: Policy 71 & Local Distillation",h:"Front matter (i) — Before you begin"},
+{id:"prereq",g:"front",pt:"Front Matter (i–iii)",pg:"ii",t:"ii. Prerequisites (A: C, B: ARM Assembly)",h:"Front matter (ii) — Prerequisites: C & practical ARM assembly"},
+{id:"resources",g:"front",pt:"Front Matter (i–iii)",pg:"iii",t:"iii. Notable YouTubers & Learning Apps",h:"Front matter (iii) — Notable YouTubers & learning apps"},
+...C.map(c=>({id:c.id,g:c.g,pt:c.pt,pg:c.pg,t:c.t,h:c.t,c}))];
+const $=i=>document.getElementById(i),vp=$("vp"),tree=$("tree");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const card=(a,b,t,n,u,k)=>`<div class="cd${k||""}"><div class="m"><b>${esc(a)}</b><span class="mut">${esc(b)}</span></div><div class="ti">${esc(t)}</div><p>${esc(n)}</p>${u?`<div class="ft m"><span class="mut">${esc(u.replace(/^https?:\/\/(www\.)?/,""))}</span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open link ↗</a></div>`:""}</div>`;
+$("ch").innerHTML=C.map(c=>{
+ const sl=c.sl?`<h3>${c.pre}.1b Mapped Lecture Slides (${c.sl.length})</h3>`+c.sl.map((s,i)=>card("[Slide "+(i+1)+"] PDF Slide Deck","",s[0],s[1],GH+s[0].replace(/ \(1\)$/,"")+".pdf","  s")).join(""):"";
+ const xr=c.xr?`<h3>${c.pre}.1c Related Lecture Slide Cross-References</h3><div class="cd s"><p>Cross-reference: review ${esc(c.xr[0])} for related material.</p><button type="button" data-go="${c.xr[1]}">Jump to ${esc(c.xr[0])} →</button></div>`:"";
+ const lk=c.lk?`<h3>${c.pre}.2 Curated Links &amp; What to Learn</h3>`+c.lk.map((l,i)=>card("[Link "+(i+1)+"] Lecture video","",l[0],l[2],l[1])).join(""):"";
+ const ex=c.ex?`<h3>${c.pre}.${c.lk?3:2} Extra Reference / Helper Links</h3>`+c.ex.map(g=>`<div class="gp"><div class="m"><b>${esc(g[0])}</b></div><div style="margin-top:10px">${g[1].map(i=>card("Helper","Extra reference",i[0],"",i[1])).join("")}</div></div>`).join(""):"";
+ const tn=c.tn?`<div class="fb"><div class="m">Notes transition</div><p>${esc(c.tn)}</p></div>`:"";
+ return `<section class="ms" id="s-${c.id}" data-id="${c.id}" data-g="${c.g}"><div class="hd"><span class="m mut">${c.pt} — ${c.pre.startsWith("Labs")?c.pre:"Chapter "+c.pre}</span><button class="bk m" data-b="${c.id}" type="button">[Bookmark]</button></div><h2>${esc(c.t)}</h2><p class="sub">${esc(c.sub)}</p><div class="dr"></div><details open><summary>Section details</summary><h3>${c.pre}.1 Background Context &amp; Overview</h3><div class="t"><p>${esc(c.p)}</p></div>${sl}${xr}${lk}${ex}${tn}</details></section>`}).join("");
+const secs=[...document.querySelectorAll(".ms")];
+let act="fm-i",scope="all",ft="",bms=(()=>{try{const a=JSON.parse(localStorage.getItem(K));if(Array.isArray(a))return a.filter(x=>S.some(s=>s.id===x))}catch(e){}return D.slice()})();
+const saveB=()=>{try{localStorage.setItem(K,JSON.stringify(bms))}catch(e){}};
+function drawTree(){const keep=tree.scrollTop,q=ft.trim().toLowerCase();let last="",h="";
+ S.filter(s=>!q||s.t.toLowerCase().includes(q)||s.pt.toLowerCase().includes(q)||(s.id==="prereq"&&/(c programming|arm|laurie|harder|bro code)/.test(q))||(s.c&&(s.c.sl||[]).some(x=>x[0].toLowerCase().includes(q)))).forEach(s=>{
+  if(s.pt!==last){h+=`<div class="p">${esc(s.pt)}</div>`;last=s.pt}
+  h+=`<button type="button" data-go="${s.id}" class="${s.id===act?"on":""}"><span>${esc(s.t)}</span><span>${s.pg}</span></button>`;
+  if(s.id==="prereq")h+=`<button type="button" data-go="prereq" style="padding-left:20px;font-size:12px"><span>A: C Programming</span><span>ii.1</span></button><button type="button" data-go="prereq" style="padding-left:20px;font-size:12px"><span>B: ARM Assembly</span><span>ii.2</span></button>`});
+ tree.innerHTML=h||'<div class="m mut" style="padding:8px">No matching entries.</div>';tree.scrollTop=keep}
+function syncB(){$("bc").textContent=bms.length;document.querySelectorAll(".bk").forEach(b=>{const on=bms.includes(b.dataset.b);b.textContent=on?"[Bookmarked]":"[Bookmark]";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("bcur").textContent=bms.includes(act)?"Bookmarked (current)":"+ Bookmark Current"}
+function drawB(){$("bl").innerHTML=bms.length?bms.map(id=>{const s=S.find(x=>x.id===id);return `<div style="${id===act?"background:var(--gut)":""}"><button class="j" type="button" data-go="${id}"><div class="m mut">Page ${s.pg} · ${esc(s.pt)}</div><b>${esc(s.t)}</b></button><button type="button" data-rm="${id}" aria-label="Remove bookmark">&times;</button></div>`}).join(""):'<div style="padding:16px" class="mut">No bookmarks yet. Use [Bookmark] on any section.</div>'}
+function setAct(id){if(id===act)return;act=id;const s=S.find(x=>x.id===id),i=S.indexOf(s);
+ $("pg").textContent="Page "+s.pg+" of "+S.length;$("fp").textContent=s.pg;$("rl").textContent=s.h;$("pv").disabled=i<=0;$("nx").disabled=i>=S.length-1;drawTree();syncB();if(!$("bm").hidden)drawB()}
+function setScope(v){scope=v;document.querySelectorAll("#scope button").forEach(b=>b.classList.toggle("on",b.dataset.s===v));
+ secs.forEach(e=>e.hidden=!(v==="all"||e.dataset.g===v));$("tp").hidden=v!=="all";const f=secs.find(e=>!e.hidden);if(f&&document.getElementById("s-"+act).hidden){act="";setAct(f.dataset.id);vp.scrollTo(0,0)}}
+function go(id){const s=S.find(x=>x.id===id);if(!s)return;if(scope!=="all"&&scope!==s.g)setScope("all");setAct(id);$("s-"+id).scrollIntoView({behavior:"smooth",block:"start"});$("toc").classList.remove("open")}
+function toggleBm(id){bms=bms.includes(id)?bms.filter(x=>x!==id):[...bms,id];saveB();syncB();drawB()}
+function bmOpen(o){$("bm").hidden=!o;$("bmb").setAttribute("aria-expanded",o);$("bmb").classList.toggle("on",o);if(o){drawB();syncB();$("bm").focus()}else $("bmb").focus()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.go){if(!$("bm").hidden)bmOpen(false);go(t.dataset.go)}else if(t.dataset.b)toggleBm(t.dataset.b);else if(t.dataset.rm)toggleBm(t.dataset.rm);else if(t.dataset.s)setScope(t.dataset.s)});
+$("flt").addEventListener("input",e=>{ft=e.target.value;drawTree()});
+$("ob").addEventListener("click",()=>$("toc").classList.toggle("open"));
+$("hide").addEventListener("click",e=>{const t=$("toc"),h=t.style.display==="none";t.style.display=h?"":"none";e.target.textContent=h?"Hide Outline":"Show Outline"});
+$("bmb").addEventListener("click",()=>bmOpen($("bm").hidden));$("bx").addEventListener("click",()=>bmOpen(false));
+$("bcur").addEventListener("click",()=>toggleBm(act));$("brs").addEventListener("click",()=>{bms=D.slice();saveB();syncB();drawB()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("bm").hidden)bmOpen(false);else $("toc").classList.remove("open")}});
+$("pv").addEventListener("click",()=>{const i=S.findIndex(s=>s.id===act);if(i>0)go(S[i-1].id)});
+$("nx").addEventListener("click",()=>{const i=S.findIndex(s=>s.id===act);if(i<S.length-1)go(S[i+1].id)});
+$("cp").addEventListener("click",()=>{const t=$("dp").textContent,b=$("cp"),ok=()=>{b.textContent="Copied!";$("cs").textContent="Copied! Keep your distilled notes strictly confidential and local to your own personal devices.";setTimeout(()=>b.textContent="Copy Distillation Prompt",2000)};
+ const fb=()=>{try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const r=document.execCommand("copy");document.body.removeChild(a);r?ok():$("cs").textContent="Select and copy the prompt text manually."}catch(x){$("cs").textContent="Select and copy the prompt text manually."}};
+ try{navigator.clipboard.writeText(t).then(ok).catch(fb)}catch(x){fb()}});
+let tick=false;vp.addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const top=vp.getBoundingClientRect().top+140;let cur=null;for(const e of secs){if(e.hidden)continue;if(e.getBoundingClientRect().top<=top)cur=e;else break}if(cur)setAct(cur.dataset.id)})});
+$("pg").textContent="Page i of "+S.length;$("pv").disabled=true;drawTree();syncB();
+</script>
+</body>
+</html>
