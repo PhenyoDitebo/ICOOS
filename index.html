@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Introduction to Computer Organization and Operating Systems — For MTE 241</title>
-<meta name="claude:search" content="A study hub for a university computer organization and operating systems course, laid out like a typeset textbook. Browse a table of contents, filter by pre- or post-midterm, bookmark sections, and open curated lecture videos, slide-deck maps, and helper links for C, memory, I/O, scheduling, synchronization, and file systems. Black-and-white serif monograph style.">
+<meta name="claude:search" content="A study hub for a university computer organization and operating systems course, laid out like a typeset textbook. Browse a table of contents, filter by computer architecture, operating systems, GPOS or RTOS topics, bookmark sections, and open curated lecture videos, slide-deck maps, and helper links for C, memory, I/O, scheduling, synchronization, and file systems. Black-and-white serif monograph style.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -93,6 +93,14 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 .tp .dr{margin:0}
 .tf{font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--mut);margin-bottom:28px;letter-spacing:.02em}
 .tt{font-size:clamp(34px,6vw,60px);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:32px 0}
+.rate{margin-top:48px}
+.rate p{font-size:16.5px;margin:0 0 6px}
+.stars{display:flex;gap:2px;margin:8px 0}
+.stars button{border:0;background:none;font-size:32px;line-height:1;padding:2px 5px}
+.stars button:hover{background:none}
+.rate textarea{display:block;width:100%;font:15.5px/1.45 var(--ser);color:var(--ink);background:var(--bg);border:1px solid var(--ink);padding:8px 10px;resize:vertical;margin:8px 0 12px}
+.ratebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rate button:disabled{opacity:.4;cursor:default}
 .ct{list-style:none;padding:0;margin:8px 0 24px}
 .ct button,.ct .r{display:flex;align-items:baseline;gap:8px;width:100%;border:0;background:none;text-align:left;padding:5px 0;font-size:17px}
 .ct button:hover{background:var(--bar)}
@@ -104,7 +112,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 .src h4{margin:0;font-size:19px}
 .rs{margin:2px 0 0;font-style:italic;font-size:16px;line-height:1.4}
 .rs span{font-style:normal}
-@media print{.bar,#toc,.sc,.bk,footer{display:none}body{overflow:visible}#vp{overflow:visible}}
+@media print{.bar,#toc,.sc,.bk,.rate,footer{display:none}body{overflow:visible}#vp{overflow:visible}}
 </style>
 </head>
 <body>
@@ -135,10 +143,10 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <h1>Introduction to Computer Organization and Operating Systems</h1>
 <div class="dr"></div>
 <div class="t">
-<p>Hello. If you’re looking at this you’re probably like me. Can’t stand disjointed notes, especially with distractions, and need proper, formatted checkpoints.</p>
-<p>Before we begin, understand that this wrapper is meant to be an aid alongside the notes given publicly on GitHub. But they (in my opinion) aren’t very helpful in the sense they are so distracting.</p>
-<p>If it were up to me, I’d share my distilled notes with you in this wrapper as well, but out of fear of violating policy 71 of UWaterloo, I cannot.</p>
-<p>But that doesn’t mean I can’t give you my distillation prompt. Use the following prompt with Gemini (I’m not sure if it’ll yield the same results with other AIs) to cut out the fluff and group everything together in easy to read format:</p>
+<p>If you are reading this, you likely share my preference for structured, well-organized study material over scattered notes, with clear checkpoints and no distractions.</p>
+<p>This monograph is intended to be used alongside the lecture notes published publicly on GitHub. In my view, the format of those notes can make focused study difficult, so this page organizes the surrounding resources by chapter.</p>
+<p>I would have preferred to include my own distilled notes here as well. However, sharing them could violate University of Waterloo Policy 71, so I have not.</p>
+<p>I can, however, share the prompt I use to distill the lecture slides. Use it with Gemini to remove filler and group the material by topic in an easy-to-read format. I have not tested it with other AI tools, so results may vary.</p>
 </div>
 <div class="fb">
 <div class="m" style="display:flex;justify-content:space-between;gap:8px"><span>Local distillation prompt</span><button id="cp" class="on" type="button">Copy Distillation Prompt</button></div>
@@ -153,10 +161,10 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <div class="m mut" id="cs" aria-live="polite" style="min-height:16px;margin-bottom:8px"></div>
 <p><b>Do not distribute your distilled notes. Keep them strictly confidential and local to your own personal devices.</b></p>
 </div>
-<div class="t"><p>This, alongside the rest of the document should prove useful to you and your study endeavors.</p></div>
-<div class="fb"><div class="m">Labs</div><p>The labs (Labs 1–5) are not covered in this monograph. Their details are course-restricted under Policy 71, so I can’t go into them here; they are best attended in person once you’re enrolled.</p></div>
+<div class="t"><p>Together with the rest of this document, I hope it supports your studies.</p></div>
+<div class="fb"><div class="m">Labs</div><p>Labs 1–5 are not covered in this monograph. I cannot go into detail, as doing so would violate Policy 71; the labs are best attended in person once you are enrolled in the course.</p></div>
 <div class="fb"><div class="m">Disclaimer — Lecture videos &amp; Policy 71</div>
-<p>These lecture videos are somewhat similar to the notes discussed in class as of Fall 2026. There are some minor changes although due to policy 71, they cannot be disclosed here. Ask for them properly from Dr. Mike Cooper-Stachowsky @ECE department. Although you may or may not find these changes insignificant.</p></div>
+<p>The lecture videos linked here closely follow the notes presented in class as of Fall 2026, with a few minor differences. Under Policy 71, those differences cannot be described here; please request them directly from Dr. Mike Cooper-Stachowsky of the ECE department. You may find them insignificant.</p></div>
 </section>
 
 <section class="ms" id="s-prereq" data-id="prereq" data-g="front">
@@ -165,7 +173,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <p class="sub">What to know before starting the chapters.</p><div class="dr"></div>
 <div class="t"><p>These prerequisites are by no means exhaustive, but they should help even still.</p></div>
 <div class="fb"><div class="m">Compiler’s comments</div>
-<p>“C is a subset of C++” is the most BS take ever made throughout my degree. Maybe not, but it’s definitely up there. Read up on C and learn it well to avoid headaches down the line.</p></div>
+<p>The claim that “C is a subset of C++” is a common misconception. The two languages differ in meaningful ways: for example, assigning the result of <code>malloc</code> to a typed pointer without a cast is valid C but is rejected by a C++ compiler. Study C on its own terms to avoid preventable errors later in the course.</p></div>
 <h3>ii.1 Prerequisite A: Foundations in C Programming</h3>
 <div class="t"><p>Working cleanly with low-level C is essential before diving into embedded systems, hardware interfaces, or operating system internals. Reviewing core C mechanics upfront avoids preventable confusion once the numbered chapters begin.</p></div>
 <div class="cd"><div class="m"><b>D. W. Harder, University of Waterloo</b><span class="mut">C Foundations</span></div><div class="ti">Introduction to Computer Structures and Real-Time Systems — Introduction to C</div><p>Syntax, built-in types, formatted I/O, <code>NULL</code> vs. <code>0</code> vs. <code>nullptr</code>, C strings, <code>struct</code>, <code>typedef</code>, <code>#define</code>, singly linked lists, pointer/type declarations, <code>const</code>, C vs. C++, and storage duration.</p><div class="ft m"><span class="mut">ece.uwaterloo.ca/~dwharder/icsrts/C/</span><a href="https://ece.uwaterloo.ca/~dwharder/icsrts/C/" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
@@ -175,7 +183,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <div class="t"><p>Seeing how low-level code maps onto registers, loads and stores, branches, function calls, and system calls builds strong intuition for computer organization, I/O, and OS mechanics.</p></div>
 <div class="cd"><div class="m"><b>LaurieWired on YouTube</b><span class="mut">ARM Assembly</span></div><div class="ti">Practical ARM Assembly Tutorial Series</div><p>Registers, load/store behavior, branching, function calls, system call conventions (<code>svc</code>), and reading assembly beside <code>objdump</code> / <code>gdb</code> output.</p><div class="ft m"><span class="mut">youtube.com/playlist?list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg</span><a href="https://www.youtube.com/playlist?list=PLn_It163He32Ujm-l_czgEBhbJjOUgFhg" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
 <div class="cd"><div class="m"><b>CPUlator</b><span class="mut">Online simulator</span></div><div class="ti">CPUlator ARMv7 System Simulator</div><p>Write and step through ARM assembly in the browser while watching registers and memory.</p><div class="ft m"><span class="mut">cpulator.01xz.net/?sys=arm</span><a href="https://cpulator.01xz.net/?sys=arm" target="_blank" rel="noopener noreferrer">Open link ↗</a></div></div>
-<div class="gp"><div class="m"><b>What to focus on (B)</b></div><ul><li>Registers and data movement between registers and memory.</li><li>Branching, function calls, and system call conventions.</li><li>Reading assembly alongside disassembly and debugger output.</li></ul></div>
+<div class="gp"><div class="m"><b>What to focus on (B)</b></div><ul><li>Registers and data movement between registers and memory.</li><li>Branching, function calls, and system call conventions.</li><li>Reading simple assembly and tracing loops and branches to count clock cycles, for example to estimate a task’s CPU burst time before scheduling it.</li></ul></div>
 </section>
 
 <section class="ms" id="s-resources" data-id="resources" data-g="front">
@@ -224,6 +232,14 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 
 <div id="ch"></div>
 
+<section id="rate" class="fb rate" hidden aria-labelledby="rateTitle">
+<div class="m" id="rateTitle">Rate this site</div>
+<p>Was this useful for studying? Ratings are anonymous.</p>
+<div id="rateStars" class="stars" role="radiogroup" aria-label="Rating out of 5"></div>
+<textarea id="rateText" rows="3" maxlength="500" placeholder="Anything to fix or add? (optional)" aria-label="Comments (optional)"></textarea>
+<div class="ratebar"><button id="rateSend" type="button" disabled>Send rating</button><span id="rateMsg" class="m mut" aria-live="polite"></span></div>
+</section>
+
 <footer>
 <div class="m"><b>COMPUTER ORGANIZATION &amp; OPERATING SYSTEMS</b></div>
 <div class="m"><button id="pv" type="button">← Prev</button> <b id="fp">i</b> <button id="nx" type="button">Next →</button></div>
@@ -238,34 +254,34 @@ const run=(ids,s,nm,tp)=>ids.map((d,k)=>[nm+" page "+(k+1),pl(d,s+k),tp[k]]);
 const P1="Part I: Pre-Midterm",P2="Part II: Post-Midterm";
 const GH="https://github.com/jzarnett/mte241/blob/main/lectures/compiled/";
 const C=[
-{id:"ch1",g:"part1",pt:P1,pg:"1",pre:"1",t:"Chapter 1: Introduction to Embedded & Real-Time Systems",sub:"Reactive control loops, timing constraints, and real-time trade-offs.",p:"Embedded systems pair computing hardware with sensors, actuators, and physical processes under tight resource and timing constraints. Unlike general-purpose systems tuned primarily for average throughput, real-time systems focus on predictable response and meeting deadlines.",
+{id:"ch1",g:"part1",pt:P1,pg:"1",pre:"1",t:"Chapter 1: Introduction to Embedded & Real-Time Systems",sub:"Course overview and an introduction to embedded and real-time systems.",p:"Embedded systems pair computing hardware with sensors, actuators, and physical processes under tight resource and timing constraints. Unlike general-purpose systems tuned primarily for average throughput, real-time systems focus on predictable response and meeting deadlines.",
  lk:[["Course Intro",pl("vecEU30I6no",1),"Course structure, expectations, and an overview of embedded & real-time systems."],["Intro page 1",pl("EEBG2SqYk8k",2),"Foundations of embedded and real-time computing."],["Intro page 2",pl("81JqTBvvslI",3),"Continuation of real-time and embedded systems framing."]]},
 {id:"ch2",g:"part1",pt:P1,pg:"2",pre:"2",t:"Chapter 2: C Programming — Sized Types, structs, malloc, Strings, Preprocessor, Compilation, Memory Model",sub:"Fixed-width types, structs, dynamic allocation, strings, preprocessor/compilation stages, and memory layout.",p:"Chapter 2 examines how C programs are preprocessed, compiled, and laid out in memory—covering sized integer types, structs, dynamic allocation with malloc, string handling, and the runtime memory model.",
  
  lk:run(["7hfyy-KFexM","b0MPjfNyaic","RhB7-YMvR1g","nLgdxAsZGyk","P_U1gM6KmDE","nRnQ4a-QOk0","8gC1dk3IaGs","nVCSFEmmvT0","vxUmZJbOzKU","DfmtbiYade4","OQCP9iWwn1o","vzUkAEI9LdM","AdI16BVym-8","GwSFeHWweyc","Mg3df-WZ1As","LOJPCzU0feo"],16,"C Prog",["Setup, types, and low-level conventions.","Sized types and integer representation.","Fixed-width types and portability.","Structs, member layout, and alignment.","Working with structs and pointers.","Dynamic memory allocation with malloc.","Heap management and freeing memory.","C strings, null termination, and buffer safety.","String operations and common pitfalls.","Preprocessor directives and macros.","Header inclusion and conditional compilation.","The compilation pipeline: preprocess, compile, assemble, link.","Symbols, linkage, and build artifacts.","Memory segments: text, data, BSS, heap, and stack.","Pointers, lifetimes, and aliasing.","Wrap-up of C and memory model essentials."]),
  ex:[["C Bitwise Operations Companion Helper",[["C bitwise operators",yt("BGeOwlIGRGI")],["Bitwise: Implementing a Flag System","https://youtu.be/6hnLMnid1M0"]]]]},
-{id:"ch3",g:"part1",pt:P1,pg:"3",pre:"3",t:"Chapter 3: Computer Organization — Memory, Secondary Storage, Caching, Virtual Memory, MCU",sub:"Memory hierarchy, secondary storage, caching, virtual memory, and microcontroller organization.",p:"This chapter covers Comp Sys page 1 through Comp Sys page 12—spanning memory, secondary storage, caching, virtual memory, and MCU organization—alongside helper links for data representation, bitwise masking, caching, and virtual memory.",
+{id:"ch3",g:"part1",pt:P1,pg:"3",pre:"3",t:"Chapter 3: Computer Organization — Memory, Secondary Storage, Caching, Virtual Memory, MCU, Stack, Heap",sub:"Memory hierarchy, secondary storage, caching, virtual memory, microcontroller organization, stack management, and the heap.",p:"This chapter covers Comp Sys page 1 through Comp Sys page 12—spanning memory, secondary storage, caching, virtual memory, and MCU organization—along with stack management and the heap (dynamic memory allocation), alongside helper links for data representation, bitwise masking, caching, and virtual memory.",
  sl:[["L07-slides-Stack_Management (1)","Stack frames, call/return conventions, and local variable lifetimes."],["L08-slides-The_Heap_Dynamic_Memory_Allocation","Heap layout and malloc/free mechanics. Also relevant to Chapter 10."]],
  lk:run(["RCgJmNwrXZo","WonWVkDk9R4","Y0rKzMJ1SGI","J8VJR1SKWz0","zFU_reU42X8","B9B6q0wIVOk","71gM770eC24","R1A38UnixN4","FeunHaAyy38","1Yu-ATXgYcM","uQRn-RtY4Q0","5QRNLFfrhy0"],4,"Comp Sys",["Computer organization overview and abstraction layers.","Memory hierarchy and latency/capacity trade-offs.","Main memory organization and addressing.","Secondary storage characteristics and persistence.","Caching, locality, hits and misses.","Cache write policies, associativity, and performance.","Virtual memory, address translation, and isolation.","Page tables, the MMU, and paging mechanics.","Virtual vs. physical addresses and protection.","MCU architecture and on-chip peripherals.","MCU vs. processor/OS memory and execution models.","Chapter 3 summary before Professor Jeff Zarnett’s GitHub notes."]),
  ex:[["Data Representation & Bitwise Operations",[["Bits, Bytes and Hex",yt("PmG2qgQbvc8")],["Hexadecimal Addition",yt("y0B6tuC6niE")],["Hexadecimal Subtraction",yt("3mV7q3_OAGM")],["Bitwise Operations & Bit Masking",yt("ffPOA7UUDAs")]]],["Memory Hierarchy, Caching & Virtual Memory",[["Cache Memory Explained",yt("Zr8WKIOIKsk")],["Page Tables and MMU: How Virtual Memory Actually Works (Animation)","https://www.youtube.com/watch?v=B6tJxvYBNrU&list=PL38NNHQLqJqZoDp4CrAueD1aBin7OebEL&index=2&t=96s"],["But, what is Virtual Memory?",yt("A9WLYbE0p-I")]]]],
- tn:"As you can see, Professor Andrew Morton’s notes are pretty useful. Although, after chapter 3, the course moves to the notes hosted on GitHub by Professor Jeff Zarnett."},
-{id:"ch4",g:"part1",pt:P1,pg:"4",pre:"4",t:"Chapter 4: Input/Output — MMIO, Interrupts",sub:"Memory-mapped I/O and hardware interrupts.",p:"Input/Output connects processors to peripherals via Memory-Mapped I/O (MMIO) and hardware interrupts, which let devices signal the CPU asynchronously instead of being checked repeatedly. The focus is on how device registers are addressed and how interrupts are raised, vectored, and serviced.",
- sl:[["L04-slides-Interrupts_System_Calls","Hardware interrupts, asynchronous events, and system call entry."],["L05-slides-Interrupt_Implementation (1)","Interrupt vectors, context saving, and handlers."],["L11-slides-Memory-Mapped_I_O","MMIO register addressing and I/O access semantics."]],
+ tn:"Chapters 1–3 follow the notes of Dr. Mike Cooper-Stachowsky and Professor Andrew Morton, whose lecture videos are linked above. From Chapter 4 onward, the course moves to the notes hosted on GitHub by Professor Jeff Zarnett."},
+{id:"ch4",g:"part1",pt:P1,pg:"4",pre:"4",t:"Chapter 4: Input/Output — MMIO, Interrupts, System Calls",sub:"Memory-mapped I/O, hardware and software interrupts, and system calls.",p:"Input/Output connects processors to peripherals via Memory-Mapped I/O (MMIO) and interrupts. Hardware interrupts let devices signal the CPU asynchronously instead of being checked repeatedly, while software interrupts, such as those used for system calls, let programs request services from the operating system. The focus is on how device registers are addressed and how interrupts are raised, vectored, and serviced.",
+ sl:[["L04-slides-Interrupts_System_Calls","Hardware and software interrupts, asynchronous events, and system call entry."],["L05-slides-Interrupt_Implementation (1)","Interrupt vectors, context saving, and handlers."],["L11-slides-Memory-Mapped_I_O","MMIO register addressing and I/O access semantics."]],
  ex:[["I/O Addressing Helper",[["Memory Mapped IO vs Port Mapped IO (Animation)",yt("bY6NQb10AaI")]]],["Register-Level I/O & Bare-Metal Programming",[["STM32 GPIO Output Register Config (ControllersTech)","https://controllerstech.com/stm32-gpio-output-config-using-registers/"],["Bare-metal programming guide (GitHub)","https://github.com/cpq/bare-metal-programming-guide"]]]]},
-{id:"ch5",g:"part1",pt:P1,pg:"5",pre:"5",t:"Chapter 5: Scheduling — Timeline, Concurrent Execution, Fixed-Priority, EDF, Polling Servers",sub:"Timelines, concurrent execution, fixed-priority scheduling, Earliest Deadline First, and polling servers.",p:"Scheduling determines which concurrent task or thread runs next and how timing or deadline requirements are met across timeline schedules, fixed-priority policies, and Earliest Deadline First (EDF). Polling servers extend fixed-priority scheduling to aperiodic work: a periodic server task checks for pending requests each period and serves them within a fixed budget.",
- sl:[["L12-slides-Processes_and_Threads (1)","Processes and threads as concurrent execution abstractions.","GPOS & RTOS"],["L13-slides-Thread_Implementation","Thread control blocks, per-thread state, and context switching.","GPOS & RTOS"],["L15-slides-Uniprocessor_Scheduling","Single-processor timelines, dispatch, and ready queues.","GPOS"],["L16-slides-Scheduling_Algorithms","Policy trade-offs: turnaround, response, fairness, overhead.","GPOS"],["L18-slides-Real-Time_Scheduling","Periodic/sporadic tasks, deadlines, and schedulability.","RTOS"],["L19-slides-Real-Time_Scheduling_Algorithms","Fixed-priority scheduling and EDF.","RTOS"]],
+{id:"ch5",g:"part1",pt:P1,pg:"5",pre:"5",t:"Chapter 5: Scheduling — Processes & Threads, Scheduling Algorithms, Timeline, Fixed-Priority, EDF, Priority Inversion, Polling Servers",sub:"Processes and threads, scheduling algorithms, timeline scheduling, fixed-priority scheduling, Earliest Deadline First, priority inversion, and polling servers.",p:"Scheduling determines which process or thread runs next. The chapter moves from processes, threads, and general scheduling algorithms to real-time scheduling: timeline schedules, fixed-priority policies, and Earliest Deadline First (EDF). Priority inversion, where a lower-priority task holding a resource delays a higher-priority one, is also covered. Polling servers extend fixed-priority scheduling to aperiodic work: a periodic server task checks for pending requests each period and serves them within a fixed budget.",
+ sl:[["L12-slides-Processes_and_Threads (1)","Processes and threads as concurrent execution abstractions.","GPOS & RTOS"],["L13-slides-Thread_Implementation","Thread control blocks, per-thread state, and context switching.","GPOS & RTOS"],["L15-slides-Uniprocessor_Scheduling","Single-processor timelines, dispatch, and ready queues.","GPOS"],["L16-slides-Scheduling_Algorithms","Policy trade-offs: turnaround, response, fairness, overhead.","GPOS"],["L18-slides-Real-Time_Scheduling","Periodic/sporadic tasks, deadlines, and schedulability.","RTOS"],["L19-slides-Real-Time_Scheduling_Algorithms","Fixed-priority scheduling, EDF, and priority inversion.","RTOS"]],
  ex:[["Workload & Execution Bottlenecks Helper",[["CPU Bound vs. I/O Bound",yt("Wsv07g4ml8I")]]],["Scheduling Algorithm Walkthroughs",[["Round Robin Algorithm Tutorial (CPU Scheduling)","https://youtu.be/aWlQYllBZDs"],["Scheduling Algorithms - First Come First Served (FCFS)",yt("7DoP1L9nAAs")],["Scheduling Algorithms - Shortest Job First (SJF)",yt("t0g9b3SJECg")],["Rate Monotonic Scheduling (OS21)",yt("a3XqpyEW3ns")]]],["Process Control Blocks",[["Operating Systems: Process Control Blocks (PCB) - DEV Community","https://dev.to/kathanvakharia/operating-systems-process-control-blocks-pcb-na9"],["Process Control Block",yt("4s2MKuVYKV8")]]],["Operating Systems Course Reference",[["Operating System | Neso Academy","https://www.nesoacademy.org/cs/03-operating-system"]]]],slot:"scheduling notes and references"},
-{id:"ch6",g:"part2",pt:P2,pg:"6",pre:"6",t:"Chapter 6: Synchronization Primitives — Semaphore, Mutex, Barrier, Priority Inversion",sub:"Semaphores, mutexes, barriers, and priority inversion.",p:"Synchronization primitives coordinate concurrent tasks or threads sharing state and resources—including semaphores, mutexes, and barriers—while addressing priority inversion.",
+{id:"ch6",g:"part2",pt:P2,pg:"6",pre:"6",t:"Chapter 6: Synchronization Primitives — Concurrency & Atomicity, Semaphore, Mutex",sub:"Concurrency and atomicity, semaphores, and mutexes.",p:"Synchronization primitives coordinate concurrent tasks or threads sharing state and resources. This chapter covers concurrency and atomicity, and the semaphore and mutex primitives built to control access to shared state.",
  sl:[["L25-slides-Concurrency_Synchronization_Atomicity","Race conditions, atomic operations, and critical sections."],["L26-slides-Semaphores","Semaphore semantics and wait/signal patterns."]],slot:"synchronization primitives notes"},
-{id:"ch7",g:"part2",pt:P2,pg:"7",pre:"7",t:"Chapter 7: Classic Synchronization Problems & Deadlock",sub:"Readers/Writers, Producer/Consumer, Dining Philosophers, and deadlock.",p:"Classic synchronization problems—Readers/Writers, Producer/Consumer, and Dining Philosophers—show how invariants, coordination patterns, and hazards play out when the Chapter 6 primitives are put to work. Deadlock then covers how circular waits arise among contending tasks and how they are avoided, detected, and recovered from.",
+{id:"ch7",g:"part2",pt:P2,pg:"7",pre:"7",t:"Chapter 7: Dining Philosophers & Deadlock",sub:"The Dining Philosophers problem and deadlock.",p:"The Dining Philosophers problem shows how contending tasks can end up waiting on one another in a circle. Deadlock then covers how circular waits arise among contending tasks and how they are avoided, detected, and recovered from.",
  sl:[["L30-slides-Deadlock","Resource contention cycles and necessary conditions."],["L31-slides-Deadlock_Avoidance","Safe vs. unsafe states and allocation checks."],["L32-slides-Deadlock_Detection_Recovery","Detecting deadlocked states and recovering."]],
  ex:[["Deadlock Overview & Resource Allocation Graphs",[["Deadlock - Operating System","https://www.youtube.com/playlist?list=PLRJP-g0nSX0dz247R3R0kwKUM8O5POm0f"],["Deadlock in Operating Systems Explained with Real-World Analogies | Byte-Sized STEM",yt("TTfN4vnqDgs")],["Resource Allocation Graph",yt("-VksGXfiK7k")],["Resource allocation Graph | Example | OS | Lec-67 | Bhanu Priya",yt("0rs57wImGHk")]]],["Ostrich Algorithm & Deadlock Prevention",[["Ostrich Algorithm",yt("CLLgtpnRWvc")],["Deadlock Prevention",yt("GAde3Skbs8I")],["Deadlock Prevention - GeeksforGeeks","https://www.geeksforgeeks.org/operating-systems/deadlock-prevention/"]]],["Deadlock Avoidance",[["Deadlock Avoidance: Safe State (OS38)",yt("S0o4m7gZVqI")+"&t=309s"],["Deadlock Avoidance Part 1: RAG Algorithm",yt("XV_U8feLJqQ")],["Deadlock Avoidance Part 2: Banker's Algorithm",yt("u2yvDHVVgZk")],["Banker's Safety Algorithm Code","https://youtu.be/ok_p8ifdGhE"]]],["Deadlock Detection & Livelock",[["Deadlock Detection Part 2",yt("13qiXk63MaM")+"&t=143s"],["Livelock",yt("BppD55l5e5I")]]]]},
-{id:"ch8",g:"part2",pt:P2,pg:"8",pre:"8",t:"Chapter 8: File Systems",sub:"Namespaces, metadata, block layout, persistence, and crash consistency.",p:"File systems organize persistent data into files and directories, map metadata and blocks on storage, and preserve consistency across failures.",sl:[["L22-slides-File_Allocation_Methods","File and block allocation methods across storage media."]],
+{id:"ch8",g:"part2",pt:P2,pg:"8",pre:"8",t:"Chapter 8: File Systems",sub:"File allocation methods, free-space management, the File Allocation Table, and inodes and blocks.",p:"File systems organize persistent data on storage. This chapter covers how files are laid out in blocks (contiguous, linked, and indexed allocation), how free space is managed, and how structures such as the File Allocation Table and inodes keep track of a file’s blocks.",sl:[["L22-slides-File_Allocation_Methods","File and block allocation methods across storage media."]],
  ex:[["File Allocation, Free Space & Storage Layout Helpers",[["Allocation Methods | Contiguous | linked | indexed",yt("gK6L3v1b8AM")],["Free Space Management | operating systems | file system",yt("hDBFSQRHPAU")],["File Allocation Table",yt("V2Gxqv3bJCk")],["What Are Inodes and Blocks? | Linux Storage Basics Explained",yt("ZHxZjrBSKEI")]]]],slot:"file systems notes"},
-{id:"ch9",nc:1,g:"part2",pt:P2,pg:"9",pre:"9",t:"Chapter 9: Networking",sub:"Sockets, protocol layers, framing, reliability, and network I/O.",p:"Networking connects distributed nodes and processes over unreliable or bounded channels, bridging socket abstractions, protocol layers, packet framing, and I/O trade-offs.",slot:"networking notes"},
-{id:"ch10",g:"part2",pt:P2,pg:"10",pre:"10",t:"Chapter 10: Memory Allocation",sub:"Dynamic heap management, fragmentation, coalescing, and pools.",p:"Memory allocation tracks free and allocated regions over time while managing fragmentation, coalescing, overhead, and predictability.",xr:["L08-slides-The_Heap_Dynamic_Memory_Allocation (mapped in Chapter 3)","ch3"],
+{id:"ch9",nc:1,g:"part2",pt:P2,pg:"9",pre:"9",t:"Chapter 9: Networking",sub:"Not covered in Fall 2026.",p:"This chapter was not covered in Fall 2026, so no lecture material is mapped to it.",slot:"networking notes"},
+{id:"ch10",g:"part2",pt:P2,pg:"10",pre:"10",t:"Chapter 10: Memory Allocation",sub:"Heap free-space management, fragmentation, compaction, and the buddy system.",p:"Memory allocation tracks free and allocated regions of the heap over time while managing fragmentation. This chapter covers free-space management, compaction, and the buddy system.",xr:["L08-slides-The_Heap_Dynamic_Memory_Allocation (mapped in Chapter 3)","ch3"],
  ex:[["Heap & Free-Space Management Helpers",[["OSTEP: Free-Space Management (PDF)","https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"],["Buddy System",yt("j9sOpKm5goQ")],["Compaction in Operating System - GeeksforGeeks","https://www.geeksforgeeks.org/operating-systems/compaction-in-operating-system/"]]]],slot:"memory allocation notes"},
-{id:"ch11",nc:1,g:"part2",pt:P2,pg:"11",pre:"11",t:"Chapter 11: Fault Tolerance",sub:"Fault detection, watchdogs, redundancy, and recovery.",p:"Fault tolerance covers detecting failures and recovering from them using mechanisms such as watchdogs and redundancy.",slot:"fault tolerance material"},
+{id:"ch11",nc:1,g:"part2",pt:P2,pg:"11",pre:"11",t:"Chapter 11: Fault Tolerance",sub:"Not covered in Fall 2026.",p:"This chapter was not covered in Fall 2026, so no lecture material is mapped to it.",slot:"fault tolerance material"},
 
 ];
 const TAG={ch1:["arch",""],ch2:["arch",""],ch3:["arch",""],ch4:["arch",""],ch5:["os","gpos rtos"],ch6:["os","gpos rtos"],ch7:["os","gpos rtos"],ch8:["os","gpos"],ch9:["os","gpos rtos"],ch10:["os","gpos rtos"],ch11:["os","rtos"]};
@@ -327,6 +343,23 @@ $("cp").addEventListener("click",()=>{const t=$("dp").textContent,b=$("cp"),ok=(
  const fb=()=>{try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const r=document.execCommand("copy");document.body.removeChild(a);r?ok():$("cs").textContent="Select and copy the prompt text manually."}catch(x){$("cs").textContent="Select and copy the prompt text manually."}};
  try{navigator.clipboard.writeText(t).then(ok).catch(fb)}catch(x){fb()}});
 let tick=false;vp.addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const top=vp.getBoundingClientRect().top+140;let cur=null;for(const e of secs){if(e.hidden)continue;if(e.getBoundingClientRect().top<=top)cur=e;else break}if(cur)setAct(cur.dataset.id)})});
+(function(){
+const RATE={action:"",rating:"",comment:""};/* filled in once the Google Form is connected */
+const box=document.getElementById("rate");if(!box||!RATE.action||!RATE.rating)return;
+const KEY="co_rtos_os_monograph_rated_v1";
+const thanks=()=>{box.innerHTML='<div class="m">Rate this site</div><p>Thanks for the feedback.</p>'};
+let done=false;try{done=localStorage.getItem(KEY)==="1"}catch(e){}
+box.hidden=false;if(done){thanks();return}
+const st=document.getElementById("rateStars"),tx=document.getElementById("rateText"),sd=document.getElementById("rateSend"),ms=document.getElementById("rateMsg");
+let val=0;const bs=[];
+for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-label",i+" out of 5");st.appendChild(b);bs.push(b)}
+const paint=h=>bs.forEach((b,i)=>{b.textContent=i<(h||val)?"\u2605":"\u2606";b.setAttribute("aria-checked",String(val===i+1))});
+bs.forEach((b,i)=>{b.addEventListener("click",()=>{val=i+1;sd.disabled=false;paint()});b.addEventListener("mouseenter",()=>paint(i+1));b.addEventListener("mouseleave",()=>paint());b.addEventListener("focus",()=>paint(i+1));b.addEventListener("blur",()=>paint())});
+paint();
+sd.addEventListener("click",()=>{if(!val)return;sd.disabled=true;ms.textContent="Sending\u2026";
+ const body=new URLSearchParams();body.set(RATE.rating,String(val));const c=tx.value.trim();if(RATE.comment&&c)body.set(RATE.comment,c);
+ fetch(RATE.action,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(()=>{try{localStorage.setItem(KEY,"1")}catch(e){}thanks()}).catch(()=>{ms.textContent="Couldn\u2019t send. Check your connection and try again.";sd.disabled=false})});
+})();
 $("pg").textContent="Page i of "+S.length;$("pv").disabled=true;drawTree();syncB();
 </script>
 </body>
