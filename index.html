@@ -92,6 +92,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 .tp[hidden]{display:none}
 .tp .dr{margin:0}
 .tf{font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--mut);margin-bottom:28px;letter-spacing:.02em}
+.tc{font-style:italic;font-size:clamp(16px,2.2vw,20px);color:var(--mut);margin-top:28px;letter-spacing:.02em}
 .tt{font-size:clamp(34px,6vw,60px);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:32px 0}
 .rate{margin-top:48px}
 .rate p{font-size:16.5px;margin:0 0 6px}
@@ -122,7 +123,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 </header>
 <div id="bm" role="dialog" aria-label="Bookmarks" hidden tabindex="-1">
 <div class="h m"><b>Bookmarks</b><span><button id="bcur" type="button">+ Bookmark Current</button> <button id="bx" type="button" aria-label="Close bookmarks">&times;</button></span></div>
-<div class="m mut" style="padding:8px 14px;border-bottom:1px solid var(--rule)">Saved in this browser. <button id="brs" type="button" style="border:0;background:none;text-decoration:underline">Reset defaults</button></div>
+<div class="m mut" style="padding:8px 14px;border-bottom:1px solid var(--rule)">Saved in this browser. <button id="brs" type="button" style="border:0;background:none;text-decoration:underline">Clear all</button></div>
 <div id="bl"></div>
 </div>
 <div class="wrap">
@@ -132,7 +133,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <nav id="tree"></nav>
 </aside>
 <main id="vp"><article>
-<div id="tp" class="tp"><div class="tf">For MTE 241</div><div class="dr"></div><div class="tt">Introduction to Computer Organization and Operating Systems</div><div class="dr"></div></div>
+<div id="tp" class="tp"><div class="tf">For MTE 241</div><div class="dr"></div><div class="tt">Introduction to Computer Organization and Operating Systems</div><div class="dr"></div><div class="tc">Curated by Phenyo Ditebo</div></div>
 <div class="rh m"><span class="mut" id="rl">Front matter (i) — Before you begin</span><b id="rr">CO &amp; OS Monograph</b></div>
 <div class="sc m" id="scope">
 <button class="on" data-s="all" type="button">All</button><button data-s="front" type="button">Front Matter &amp; Prereqs</button><button data-s="arch" type="button">Computer Architecture</button><button data-s="os" type="button">Operating Systems</button><button data-s="gpos" type="button">GPOS</button><button data-s="rtos" type="button">RTOS</button>
@@ -149,6 +150,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <p>I can, however, share the prompt I use to distill the lecture slides. Use it with Gemini to remove filler and group the material by topic in an easy-to-read format. I have not tested it with other AI tools, so results may vary.</p>
 </div>
 <div class="fb">
+<p><b>Check that your instructor allows this first.</b></p>
 <div class="m" style="display:flex;justify-content:space-between;gap:8px"><span>Local distillation prompt</span><button id="cp" class="on" type="button">Copy Distillation Prompt</button></div>
 <pre id="dp">Condense the attached lecture slides into study notes in PDF form. Rules:
 1. Use ONLY content from the slides. No outside knowledge, citations, or added values.
@@ -164,7 +166,8 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 <div class="t"><p>Together with the rest of this document, I hope it supports your studies.</p></div>
 <div class="fb"><div class="m">Labs</div><p>Labs 1–5 are not covered in this monograph. I cannot go into detail, as doing so would violate Policy 71; the labs are best attended in person once you are enrolled in the course.</p></div>
 <div class="fb"><div class="m">Disclaimer — Lecture videos &amp; Policy 71</div>
-<p>The lecture videos linked here closely follow the notes presented in class as of Fall 2026, with a few minor differences. Under Policy 71, those differences cannot be described here; please request them directly from Dr. Mike Cooper-Stachowsky of the ECE department. You may find them insignificant.</p></div>
+<p>The lecture videos linked here closely follow the notes presented in class as of Fall 2026, with a few minor differences. Under Policy 71, those differences cannot be described here; please ask your instructor directly. You may find them insignificant.</p>
+<p>Unofficial, not affiliated with the University of Waterloo.</p></div>
 </section>
 
 <section class="ms" id="s-prereq" data-id="prereq" data-g="front">
@@ -248,7 +251,7 @@ footer button:disabled{color:var(--rule);text-decoration:none;cursor:default}
 </div>
 
 <script>
-const L="PLRXcHfGhRmpE3YCv_Caib6mOswWSLoL_c",K="co_rtos_os_monograph_bookmarks_v1",D=["fm-i","prereq","ch4","ch6"];
+const L="PLRXcHfGhRmpE3YCv_Caib6mOswWSLoL_c",K="co_rtos_os_monograph_bookmarks_v1",D=[];
 const yt=i=>"https://www.youtube.com/watch?v="+i,pl=(i,n)=>yt(i)+"&list="+L+"&index="+n;
 const run=(ids,s,nm,tp)=>ids.map((d,k)=>[nm+" page "+(k+1),pl(d,s+k),tp[k]]);
 const P1="Part I: Pre-Midterm",P2="Part II: Post-Midterm";
