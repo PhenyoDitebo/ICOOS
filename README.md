@@ -2,7 +2,7 @@
 
 A distraction-free, textbook-style web monograph designed to structure study resources for **Computer Organization**, **General-Purpose Operating Systems (GPOS)**, and **Real-Time Operating Systems (RTOS)** alongside MTE 241.
 
-**Live Site:** [phenyoditebo.github.io/ICOOS](https://github.io)
+**Live Site:** https://phenyoditebo.github.io/ICOOS/
 
 ## Key Features
 
